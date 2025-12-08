@@ -184,6 +184,9 @@ func feePrune(stub shim.ChaincodeStubInterface, params []string) peer.Response {
 
 	if len(lastPrunedFeeID.FeeID) > 0 {
 		//TODO check fee id parsing logic
+		if len(lastPrunedFeeID.FeeID) < 19 {
+			return shim.Error("FeeID is too short to parse")
+		}
 		s, err := strconv.ParseInt(lastPrunedFeeID.FeeID[0:10], 10, 64)
 		if nil != err {
 			return responseError(err, "failed to get seconds from timestamp")
@@ -193,6 +196,7 @@ func feePrune(stub shim.ChaincodeStubInterface, params []string) peer.Response {
 		if nil != err {
 			return responseError(err, "failed to get nanoseconds from timestamp")
 		}
+
 		stime = txtime.Unix(s, n)
 	}
 
