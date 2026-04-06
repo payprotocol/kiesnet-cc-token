@@ -63,6 +63,9 @@ var routes = map[string]TxFunc{
 	"wrap/complete":            wrapComplete,
 	"unwrap":                   unwrap,
 	"ver":                      ver,
+	"anchor/put":               anchorPut,
+	"anchor/get":               anchorGet,
+	"anchor/exists":            anchorExists,
 }
 
 func ver(stub shim.ChaincodeStubInterface, params []string) peer.Response {

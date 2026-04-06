@@ -147,3 +147,17 @@ type DuplicateUnwrapCompleteError struct {
 func (e DuplicateUnwrapCompleteError) Error() string {
 	return "already completed unwrap"
 }
+
+// NotExistedAnchorError _
+type NotExistedAnchorError struct {
+	ResponsibleErrorImpl
+	batchID string
+}
+
+// Error implements error interface
+func (e NotExistedAnchorError) Error() string {
+	if len(e.batchID) > 0 {
+		return fmt.Sprintf("the anchor [%s] does not exist", e.batchID)
+	}
+	return "the anchor does not exist"
+}
